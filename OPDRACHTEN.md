@@ -36,7 +36,7 @@
 7. Wat is de betekenis van de “POSIX conformance” eigenschap ?
 > De hele POSIX Api is supported (Compliance betekent alleen een deel van de API)
 
-8. Zoek op https://blackberry.qnx.com/en twee ARM-developmentboards waarvoor er BSP’s beschikbaar zijn voor het operatingsysteem QNX. ()
+8. Zoek op https://blackberry.qnx.com/en twee ARM-developmentboards waarvoor er BSP’s beschikbaar zijn voor het operatingsysteem QNX.
 > https://blackberry.qnx.com/en/developers/board-support-packages
 > - AMD KRIA KD-240	
 > - AMD KRIA KR-260
@@ -56,6 +56,26 @@ zijn rangnummer (1,2, …5) laat afdrukken met de printf-functie.
 12. Met de POSIX-system call clock_gettime(…, …) kan de actuele tijd opgevraagd worden.
 Schrijf een programmafragment dat de executietijd van een functie meet.
 >
+```c
+#define _POSIX_C_SOURCE 199309L
+#include <stdio.h>
+#include <time.h>
+#include <unistd.h>
+
+int main() {
+    struct timespec start, end;
+
+    clock_gettime(CLOCK_REALTIME, &start);
+    sleep(2);
+    clock_gettime(CLOCK_REALTIME, &end);
+
+
+    printf("Seconds since: %ld\n",  end.tv_sec - start.tv_sec);
+    printf("Nano Seconds (Remainder): %ld\n",  end.tv_nsec - start.tv_nsec);
+
+    return 0;
+}
+```
 
 13. Leg uit hoe bij een system-call de mode van de cpu wordt omgeschakeld
 > Als functies van de kernel gecalled worden moet er gewisseld worden tussen modes. De gebruikelijke user mode heeft geen toegang tot deze functies.
@@ -145,7 +165,7 @@ oplossen.
 
 7. Een bekende softwarematige oplossing voor wederzijdse uitsluiting is het algoritme van
 Peterson. Bestudeer het algoritme van Peterson. Welke groot nadeel kleeft er aan dit algoritme?
->
+> 
 
 ![alt text](assets/threads.png)
 
