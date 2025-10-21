@@ -17,7 +17,6 @@ pthread_cond_t cond;
 
 void* taskOne()
 {
-    
     printf("Task 1 - Start (Sender)\n");
     sharedValue += 1;
     for(int i = 1; i <= NUM_MESSAGES; i++)
