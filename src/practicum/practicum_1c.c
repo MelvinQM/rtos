@@ -117,5 +117,9 @@ int main()
     pthread_join(tid[1], NULL);
     pthread_join(tid[2], NULL);
     pthread_join(tid[3], NULL);
+
+    // Cleanup
+    pthread_attr_destroy(&tattr);
+
     return 0;
 }

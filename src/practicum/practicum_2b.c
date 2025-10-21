@@ -23,7 +23,10 @@ void* taskOne()
         write(pipefd[1], &i, sizeof(int));
         usleep(100000);
     }
-    close(pipefd[0]);
+    // Send -1 to indicate end of transmission
+    int end = -1;
+    write(pipefd[1], &end, sizeof(int));
+    close(pipefd[1]);
 }
 
 void* taskTwo()
@@ -32,8 +35,12 @@ void* taskTwo()
     int value;
     while(1)
     {
-        // Receive message from queue (Blocking)
         read(pipefd[0], &value, sizeof(int));
+        
+        // Check for end of transmission
+        if(value == -1)
+            break;
+
         printf("Received: %d\n", value);
     }
     close(pipefd[0]);

@@ -91,26 +91,17 @@ int main()
     
     // Set the same priority for all threads
     param.sched_priority = 10;
+    pthread_attr_setschedparam(&tattr, &param);
     
-    // Task 3
-    pthread_attr_setschedparam(&tattr, &param);
-    pthread_create(&tid[2], &tattr, taskThree, NULL);
-    // Task 4
-    pthread_attr_setschedparam(&tattr, &param);
-    pthread_create(&tid[3], &tattr, taskFour, NULL);
+    pthread_create(&tid[2], &tattr, taskThree, NULL); // Task 3
+    pthread_create(&tid[3], &tattr, taskFour, NULL); // Task 4
 
     // Wait for Task 3 and Task 4 to finish
     pthread_join(tid[2], NULL);
     pthread_join(tid[3], NULL);
 
-
-    // Task 1
-    pthread_attr_setschedparam(&tattr, &param);
-    pthread_create(&tid[0], &tattr, taskOne, NULL);
-
-    // Task 2
-    pthread_attr_setschedparam(&tattr, &param);
-    pthread_create(&tid[1], &tattr, taskTwo, NULL);
+    pthread_create(&tid[0], &tattr, taskOne, NULL); // Task 1
+    pthread_create(&tid[1], &tattr, taskTwo, NULL); // Task 2
 
     pthread_join(tid[0], NULL);
     pthread_join(tid[1], NULL);

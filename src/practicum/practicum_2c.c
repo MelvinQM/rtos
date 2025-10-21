@@ -92,6 +92,7 @@ int main() {
     pthread_join(thread1, NULL);
     pthread_join(thread2, NULL);
 
+    // Cleanup
     pthread_mutex_destroy(&lock);
     pthread_cond_destroy(&cond);
 

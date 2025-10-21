@@ -19,6 +19,10 @@ void* taskOne()
         mq_send(mq, (char*)&i, sizeof(int), 0);
         usleep(100000);
     }
+
+    // Send -1 to indicate end of transmission
+    int end = -1;
+    mq_send(mq, (char*)&end, sizeof(int), 0);
 }
 
 void* taskTwo()
@@ -29,6 +33,11 @@ void* taskTwo()
     {
         // Receive message from queue (Blocking)
         mq_receive(mq, (char*)&value, sizeof(int), NULL);
+
+        // Check for end of transmission
+        if (value == -1)
+            break;
+
         printf("Received: %d\n", value);
     }
 }
@@ -54,6 +63,10 @@ int main() {
     pthread_create(&thread2, NULL, taskTwo, NULL);
     pthread_join(thread1, NULL);
     pthread_join(thread2, NULL);
+
+    // Cleanup
+    mq_close(mq);
+    mq_unlink(QUEUE_NAME);
 
     return 0;
 }
