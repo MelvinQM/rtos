@@ -1,6 +1,17 @@
-// Onderstaand is gegeven de code van 4 pthreads (4 taken). Thread 1 en thread 2 bevatten een oneindige while-loop en thread 3 en 4 zijn aflopend (geen oneindige while-loop).
-// Schrijf nu een C-programma dat eerst thread 3 en thread 4 in round robin uitvoert en na het beeindigen van thread 3 en thread 4 de
-// uitvoer vervolgt met round robin tussen thread 1 en thread 2. Los dit probleem op door het gebruik van pthread_join en de 4 taken een gelijke prioriteit te geven.
+/**
+ * Author: Melvin Moes
+ * Date: 26-10-2025
+ * Description: Practicum 1b - Round Robin Scheduling using POSIX threads.
+ *              Runs Task 3 & 4 first (finite), then Task 1 & 2 (infinite),
+ *              all with equal priority using SCHED_RR.
+ * 
+ * Assignment:  Thread 1 en thread 2 bevatten een oneindige while-loop en thread 3 en 4
+ *              zijn aflopend (geen oneindige while-loop).
+ *              robin uitvoert en na het beeindigen van thread 3 en thread 4 de
+ *              uitvoer vervolgt met round robin tussen thread 1 en thread 2. Los
+ *              dit probleem op door het gebruik van pthread_join en de 4 taken
+ *              een gelijke prioriteit te geven.
+ */
 
 #include <pthread.h>
 #include <stdio.h>

@@ -1,5 +1,11 @@
-// Schrijf een C-programma dat 2 pthreads aanmaakt en dmv een
-// (posix)message queue 50 integers overstuurt van thread 1 naar thread 2.
+/*
+ * Author: Melvin Moes
+ * Date: 26-10-2025
+ * Description: Practicum 2a - POSIX Message Queue between two pthreads.
+ * 
+ * Assignment:  Schrijf een C-programma dat 2 pthreads aanmaakt en dmv een 
+ *              (posix)message queue 50 integers overstuurt van thread 1 naar thread 2.
+ */
 
 #include <stdio.h>
 #include <pthread.h>
@@ -17,7 +23,7 @@ void* taskOne()
     {
         printf("Sending: %d\n", i);
         mq_send(mq, (char*)&i, sizeof(int), 0);
-        usleep(100000);
+        usleep(100000); // For better readability of output
     }
 
     // Send -1 to indicate end of transmission

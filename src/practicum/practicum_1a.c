@@ -1,19 +1,16 @@
-// 1a Schrijf een c-programma dat de 4 taken met de posix-api in round robin schedult.
+/**
+ * Author: Melvin Moes
+ * Date: 26-10-2025
+ * Description: Practicum 1a - Round Robin Scheduling with POSIX threads
+ * 
+ * Assignment:  Schrijf een c-programma dat de 4 taken met de posix-api in round robin schedult.
+ */
 
-// Aanpassingen:
-// - Joinen van threads zodat main niet eerder eindigt
-// - Main functie toegevoegd na taak functies om compilatie te laten slagen
-// - arg op NULL gezet in pthread_create omdat de taken geen argumenten gebruiken
-// - stdio.h toegevoegd voor printf functie
-// - Declaratie van de tid variabel en er een array van gemaakt om alle threads te kunnen joinen
-// - printSchedulerInfo functie toegevoegd om scheduler informatie te printen
-// - Prioriteiten ingesteld voor alle taken om geldige prioriteit te garanderen
-
-// Opmerking: Gebruikt het oprecht het Round Robin scheduling? 
 
 #include <pthread.h>
 #include <stdio.h>
 
+// Function print out scheduling policy and priority of the thread. To verify if round robin is being used.
 void printSchedulerInfo(const char* name) {
     int policy;
     struct sched_param param;
@@ -101,26 +98,13 @@ int main()
     pthread_attr_init(&tattr);
     pthread_attr_setschedpolicy(&tattr, SCHED_RR);
     pthread_attr_setinheritsched(&tattr, PTHREAD_EXPLICIT_SCHED);
-
-    // Task 1 - priority 5
-    param.sched_priority = 5;
-    pthread_attr_setschedparam(&tattr, &param);
-    pthread_create(&tid[0], &tattr, taskOne, NULL);
-
-    // Task 2 - priority 10
     param.sched_priority = 10;
     pthread_attr_setschedparam(&tattr, &param);
-    pthread_create(&tid[1], &tattr, taskTwo, NULL);
 
-    // Task 3 - priority 15
-    param.sched_priority = 15;
-    pthread_attr_setschedparam(&tattr, &param);
-    pthread_create(&tid[2], &tattr, taskThree, NULL);
-
-    // Task 4 - priority 20
-    param.sched_priority = 20;
-    pthread_attr_setschedparam(&tattr, &param);
-    pthread_create(&tid[3], &tattr, taskFour, NULL);
+    pthread_create(&tid[0], &tattr, taskOne, NULL);     // Task 1
+    pthread_create(&tid[1], &tattr, taskTwo, NULL);     // Task 2
+    pthread_create(&tid[2], &tattr, taskThree, NULL);   // Task 3
+    pthread_create(&tid[3], &tattr, taskFour, NULL);    // Task 4
 
     pthread_join(tid[0], NULL);
     pthread_join(tid[1], NULL);

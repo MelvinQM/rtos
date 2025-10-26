@@ -1,16 +1,25 @@
-// Schrijf een C-programma dat een binaire semafoor en twee threads
-// aanmaakt (round robin) en met in beide threads een kritieke sectie
-// behorende bij de binaire semafoor. In kritieke sectie 1 (thread 1) 
-// moet 5 keer – telkens om de 1 seconde – de tekst “sectie 1”
-// worden afgedrukt. In kritieke sectie 2 (thread 2) moet 5 keer –
-// telkens om de 1 seconde – de tekst “sectie 2” worden afgedrukt.
+/*
+ * Author: Melvin Moes
+ * Date: 26-10-2025
+ * Description: Practicum 3a - Binary Semaphore with two pthreads.
+ * 
+ * Assignment:  Schrijf een C-programma dat een binaire semafoor en twee threads
+ *              aanmaakt (round robin) en met in beide threads een kritieke sectie
+ *              behorende bij de binaire semafoor. In kritieke sectie 1 (thread 1) 
+ *              moet 5 keer – telkens om de 1 seconde – de tekst “sectie 1”
+ *              worden afgedrukt. In kritieke sectie 2 (thread 2) moet 5 keer –
+ *              telkens om de 1 seconde – de tekst “sectie 2” worden afgedrukt.
+ * 
+ * Notes: Using 2 semaphores to ensure a thread doesn't reenter the critical section before the other thread can enter.
+ */
 
 #include <stdio.h>
 #include <pthread.h>
 #include <semaphore.h>
 #include <unistd.h>
 
-sem_t binarySemaphore; // Binaire semafoor
+sem_t binarySemaphoreOne, binarySemaphoreTwo; // Binaire semafoor
+#define MESSAGE_COUNT 5
 
 void printSchedulerInfo(const char* name) {
     int policy;
@@ -31,12 +40,11 @@ void printSchedulerInfo(const char* name) {
 void* taskOne()
 {
     printSchedulerInfo("Task 1 - Start");
-    for (int i = 0; i < 5; i++) {
-        sem_wait(&binarySemaphore);
+    for (int i = 0; i < MESSAGE_COUNT; i++) {
+        sem_wait(&binarySemaphoreOne);
         printf("sectie 1\n");
         sleep(1);
-        sem_post(&binarySemaphore);
-        sleep(1);
+        sem_post(&binarySemaphoreTwo);
     }
 }
 
@@ -44,12 +52,11 @@ void* taskTwo()
 {
     printSchedulerInfo("Task 2 - Start");
     int value;
-    for (int i = 0; i < 5; i++) {
-        sem_wait(&binarySemaphore);
+    for (int i = 0; i < MESSAGE_COUNT; i++) {
+        sem_wait(&binarySemaphoreTwo);
         printf("sectie 2\n");
         sleep(1);
-        sem_post(&binarySemaphore);
-        sleep(1);
+        sem_post(&binarySemaphoreOne);
     }
 }
 
@@ -60,7 +67,8 @@ int main() {
     struct sched_param param;
 
     // Initialize binary semaphore
-    sem_init(&binarySemaphore, 0, 1);    
+    sem_init(&binarySemaphoreOne, 0, 1);
+    sem_init(&binarySemaphoreTwo, 0, 0);    
     
     // Set thread attributes
     pthread_attr_t tattr;
@@ -77,7 +85,8 @@ int main() {
     pthread_join(thread2, NULL);
 
     // Cleanup
-    sem_destroy(&binarySemaphore);
+    sem_destroy(&binarySemaphoreOne);
+    sem_destroy(&binarySemaphoreTwo);
     pthread_attr_destroy(&tattr);
 
     return 0;

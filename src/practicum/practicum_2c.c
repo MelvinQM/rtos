@@ -1,6 +1,13 @@
-// Schrijf een C-programma dat 2 pthreads aanmaakt en dmv shared
-// memory 50 integers overstuurt van thread 1 naar thread 2.
-// Usefull source: https://www.geeksforgeeks.org/linux-unix/mutex-lock-for-linux-thread-synchronization/
+/*
+ * Author: Melvin Moes
+ * Date: 26-10-2025
+ * Description: Practicum 2c - Shared Memory between two pthreads.
+ * 
+ * Assignment:  Schrijf een C-programma dat 2 pthreads aanmaakt en dmv shared
+ *              memory 50 integers overstuurt van thread 1 naar thread 2.
+ * 
+ * Source: https://www.geeksforgeeks.org/linux-unix/mutex-lock-for-linux-thread-synchronization/
+ */
 
 #include <stdio.h>
 #include <pthread.h>
@@ -18,7 +25,6 @@ pthread_cond_t cond;
 void* taskOne()
 {
     printf("Task 1 - Start (Sender)\n");
-    sharedValue += 1;
     for(int i = 1; i <= NUM_MESSAGES; i++)
     {
         pthread_mutex_lock(&lock);
@@ -33,9 +39,7 @@ void* taskOne()
         // Wake up receiver
         pthread_cond_signal(&cond);
         pthread_mutex_unlock(&lock);
-
-        pthread_mutex_unlock(&lock);
-        usleep(100000);
+        usleep(100000); // For better readability of output
     }
 
     // Send -1 to indicate end of transmission

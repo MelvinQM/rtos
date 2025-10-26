@@ -1,9 +1,17 @@
-// Schrijf een C-programma dat 2 pthreads aanmaakt en dmv een
-// (posix)pipe 50 integers overstuurt van thread 1 naar thread 2.
-
-// Differences between pipe and message queue:
-// 1. Pipes are unidirectional, meaning data flows in one direction (from write end to read end). Message queues are bidirectional, allowing messages to be sent and received in both directions.
-// 2. Pipes have no message boundaries; data is treated as a continuous stream. Since we only send integers, this is manageable by always reading sizeof(int) bytes.
+/*
+ * Author: Melvin Moes
+ * Date: 26-10-2025
+ * Description: Practicum 2b - POSIX Pipe between two pthreads.
+ * 
+ * Assignment:  Schrijf een C-programma dat 2 pthreads aanmaakt en dmv een 
+ *              (posix)pipe 50 integers overstuurt van thread 1 naar thread 2.
+ * 
+ * Differences between pipe and message queue:
+        1.  Pipes are unidirectional, meaning data flows in one direction (from write end to read end). 
+            Message queues are bidirectional, allowing messages to be sent and received in both directions.
+        2.  Pipes have no message boundaries; data is treated as a continuous stream. 
+            Since we only send integers, this is manageable by always reading sizeof(int) bytes.
+ */
 
 #include <stdio.h>
 #include <pthread.h>
@@ -21,7 +29,7 @@ void* taskOne()
     {
         printf("Sending: %d\n", i);
         write(pipefd[1], &i, sizeof(int));
-        usleep(100000);
+        usleep(100000); // For better readability of output
     }
     // Send -1 to indicate end of transmission
     int end = -1;

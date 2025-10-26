@@ -1,11 +1,16 @@
-// Gelijk als opgave 3a met nu met een mutex i.p.v. een binaire
-// semafoor.
+/*
+ * Author: Melvin Moes
+ * Date: 26-10-2025
+ * Description: Practicum 3b - Mutex with two pthreads.
+ * 
+ * Assignment: Gelijk als opgave 3a met nu met een mutex i.p.v. een binaire semafoor. 
+ */
 
 #include <stdio.h>
 #include <pthread.h>
 #include <unistd.h>
 
-int available = 0; // Boolean
+int available = 0;
 pthread_mutex_t lock;
 pthread_cond_t cond;
 
